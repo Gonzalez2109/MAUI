@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MiCuartaAppMAUI"
+             x:Class="MiCuartaAppMAUI.MainPage"
+             BackgroundColor="White"
+             Title="Lista de Tareas">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="15">
+        <Label Grid.Row="0"
+               Text="MIS TAREAS PENDIENTES"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="Black"
+               HorizontalOptions="Center"
+               Margin="0,10,0,5"/>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Entry Placeholder="Nueva tarea..."
+                   PlaceholderColor="Gray"
+                   TextColor="Black"
+                   Text="{Binding NewTaskName}"
+                   VerticalOptions="Center"/>
+            <Button Grid.Column="1"
+                    Text="Agregar"
+                    Command="{Binding AddTaskCommand}"
+                    BackgroundColor="DeepSkyBlue"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"/>
+        </Grid>
+
+        <CollectionView Grid.Row="2" 
+                        ItemsSource="{Binding Tasks}"
+                        SelectionMode="None"
+                        Margin="0,10,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:TaskItem">
+                    <Grid Padding="10" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+                        <CheckBox IsChecked="{Binding IsCompleted}"
+                                  VerticalOptions="Center"
+                                  Color="DeepSkyBlue"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding Name}"
+                               FontSize="16"
+                               TextColor="Black"
+                               VerticalOptions="Center"
+                               Margin="10,0">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                    <Setter Property="TextColor" Value="Gray"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Button Grid.Column="2"
+                                Text="❌"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=DeleteTaskCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="Transparent"
+                                TextColor="Red"
+                                FontSize="14"
+                                Padding="5"
+                                VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

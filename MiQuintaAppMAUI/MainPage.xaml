@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MiQuintaAppMAUI"
+             x:Class="MiQuintaAppMAUI.MainPage"
+             BackgroundColor="White"
+             Title="Agenda SQLite">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="15" RowSpacing="10">
+        
+        <SearchBar Grid.Row="0"
+                   Text="{Binding SearchText}"
+                   SearchCommand="{Binding SearchCommand}"
+                   Placeholder="Buscar contacto..."
+                   TextColor="Black"
+                   PlaceholderColor="Gray"/>
+
+        <Frame Grid.Row="1" BorderColor="LightGray" CornerRadius="8" Padding="10" BackgroundColor="#F9F9F9">
+            <VerticalStackLayout Spacing="8">
+                <Entry Placeholder="Nombre del contacto" Text="{Binding NuevoNombre}" TextColor="Black" PlaceholderColor="Gray"/>
+                <Entry Placeholder="Teléfono" Text="{Binding NuevoTelefono}" Keyboard="Telephone" TextColor="Black" PlaceholderColor="Gray"/>
+                <Button Text="➕ Guardar Contacto" Command="{Binding SaveContactCommand}" BackgroundColor="Green" TextColor="White" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Contacts}" Margin="0,5">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Contact">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Eliminar"
+                                           BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type local:ContactsViewModel}}, Path=DeleteContactCommand}"
+                                           CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        
+                        <Frame BorderColor="#E0E0E0" Margin="0,4" Padding="12" BackgroundColor="White" CornerRadius="5">
+                            <Grid RowDefinitions="Auto,Auto">
+                                <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                                <Label Grid.Row="1" Text="{Binding Phone}" FontSize="14" TextColor="DimGray" Margin="0,2,0,0"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="3" Text="💡 Desliza un contacto a la izquierda para eliminarlo" FontSize="12" TextColor="Gray" HorizontalOptions="Center" Margin="0,5"/>
+    </Grid>
+
+</ContentPage>
